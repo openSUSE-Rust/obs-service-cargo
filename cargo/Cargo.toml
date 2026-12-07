@@ -14,21 +14,20 @@ serde = { workspace = true, features = ["derive"] }
 glob.workspace = true
 tracing-subscriber.workspace = true
 tracing.workspace = true
-tempfile = "3.8"
-terminfo = "0.9"
 toml.workspace = true
 libroast.workspace = true
-blake3 = "1"
-semver = "1.0.23"
-url = "2.5.4"
+tempfile = { workspace = true }
+terminfo = { workspace = true }
+blake3 = { workspace = true }
+semver = { workspace = true }
+url = { workspace = true }
 
 [lints]
 workspace = true
 
 [dev-dependencies]
-rand = "0.10.0"
-reqwest = "0.13"
-tokio = { version = "1.41.0", features = ["full"] }
-tokio-test = "0.4.4"
-test-log = { version = "^0.2", features = ["trace"] }
-
+rand = { workspace = true }
+reqwest = { workspace = true }
+tokio = { workspace = true }
+tokio-test = { workspace = true }
+test-log = { workspace = true }

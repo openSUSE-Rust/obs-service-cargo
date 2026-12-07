@@ -14,20 +14,30 @@ edition = "2024"
 license = "MPL-2.0"
 
 [workspace.dependencies]
-rustsec = "0.33"
-libroast = { version = "10.1", features = ["obs"] }
-clap = "4.4"
+rustsec = "0.34"
+libroast = { version = "11.0", features = ["obs"] }
+clap = "4"
 glob = "0.3"
 tracing = { version = "0.1", features = [
         "max_level_trace",
         "release_max_level_debug",
 ] }
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
-quick-xml = "0.37"
+quick-xml = "0.42"
 # Pin to the most recent version before or after 1.0.172
 # https://github.com/serde-rs/serde/issues/2538 is a security risk.
 serde = "1.0"
-toml = { version = "1.1.4", features = ["preserve_order"] }
+toml = { version = "1.2.3", features = ["preserve_order"] }
+tempfile = "3.8"
+terminfo = "0.9"
+blake3 = "1"
+semver = "1"
+url = "2.5"
+rand = "0.10"
+reqwest = "0.13"
+tokio = { version = "1.54", features = ["full"] }
+tokio-test = "0.4"
+test-log = { version = "^0.2", features = ["trace"] }
 
 [workspace.metadata.services]
 assets = ["./cargo_vendor.service"]
