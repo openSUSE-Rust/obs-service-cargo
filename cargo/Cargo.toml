@@ -1,6 +1,6 @@
 [package]
 name = "obs-service-cargo"
-description = "OBS Source Service to vendor and audit all crates.io and dependencies for Rust project locally. Executable rewritten in Rust."
+description.workspace = true
 version.workspace = true
 authors.workspace = true
 edition.workspace = true
