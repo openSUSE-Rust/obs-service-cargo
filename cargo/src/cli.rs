@@ -42,6 +42,11 @@ Bugs can be reported on GitHub: https://github.com/openSUSE/obs-service-cargo_ve
     max_term_width = 120
 )]
 pub struct Opts {
+    #[arg(
+        long,
+        help = "Select only tags in this format using Rust crate regex AND remove unmatching tags. This is useful if a commit has multiple tags when `--revision` is not enough because of `git describe` behaviour described in <https://git-scm.com/docs/git-describe#_description>. To be passed to Roast SCM."
+    )]
+    pub match_tag: Option<String>,
     #[arg(long, action = clap::ArgAction::Set, default_value_t = false, help = "Whether to generate or update a changelog file or not. To be passed to Roast SCM.")]
     pub changesgenerate: bool,
     #[arg(
@@ -274,6 +279,7 @@ impl Opts {
             if let Some(revision) = &self.revision {
                 let roast_scm_args = RoastScmArgs {
                     silent: false,
+                    match_tag: self.match_tag.clone(),
                     changesgenerate: self.changesgenerate,
                     changesauthor: self.changesauthor.clone(),
                     changesemail: self.changesemail.clone(),
