@@ -247,6 +247,12 @@ impl Opts {
             .rand_bytes(12)
             .tempdir()?;
         let workdir = tempdir_for_workdir.path().to_path_buf();
+        let workdir = workdir.canonicalize()?;
+        if workdir == Path::new("/").to_path_buf() {
+            let errmsg = "Not allowed to have a workdir to be root filesystem.";
+            error!(errmsg, ?workdir);
+            return Err(io::Error::new(io::ErrorKind::InvalidInput, errmsg))
+        }
         debug!(?workdir);
         let target = if let Ok(result) = utils::process_globs(std::path::Path::new(&self.src)) {
             result
