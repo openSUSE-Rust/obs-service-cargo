@@ -41,6 +41,7 @@ async fn another_vendor_helper(source: &str, update: bool) -> io::Result<PathBuf
         versioned_dirs: true,
     };
     let mut opt = cli::Opts {
+        match_tag: None,
         changesgenerate: false,
         changesauthor: None,
         changesemail: None,
@@ -148,6 +149,7 @@ async fn vendor_source(source: &str, filter: bool) -> io::Result<PathBuf> {
         ..VendorArgs::default()
     };
     let mut opt = cli::Opts {
+        match_tag: None,
         changesgenerate: false,
         changesauthor: None,
         changesemail: None,
@@ -274,6 +276,7 @@ async fn vendor_registry_test_with_no_root_manifest() -> io::Result<()> {
         versioned_dirs: true,
     };
     let mut opt = cli::Opts {
+        match_tag: None,
         changesgenerate: false,
         changesauthor: None,
         changesemail: None,
@@ -361,6 +364,7 @@ async fn manifest_paths_with_vendor() -> io::Result<()> {
     fs::write(&outfile, data).await.unwrap();
     let outdir = PathBuf::from("/tmp");
     let mut opt = cli::Opts {
+        match_tag: None,
         changesgenerate: false,
         changesauthor: None,
         changesemail: None,
@@ -441,6 +445,7 @@ async fn custom_root_test_1() -> io::Result<()> {
     fs::write(&outfile, data).await.unwrap();
     let outdir = PathBuf::from("/tmp");
     let mut opt = cli::Opts {
+        match_tag: None,
         changesgenerate: false,
         changesauthor: None,
         changesemail: None,
@@ -521,6 +526,7 @@ async fn custom_root_test_2() -> io::Result<()> {
     fs::write(&outfile, data).await.unwrap();
     let outdir = PathBuf::from("/tmp");
     let mut opt = cli::Opts {
+        match_tag: None,
         changesgenerate: false,
         changesauthor: None,
         changesemail: None,
@@ -608,6 +614,7 @@ async fn custom_root_test_3() -> io::Result<()> {
     ];
 
     let mut opt = cli::Opts {
+        match_tag: None,
         changesgenerate: false,
         changesauthor: None,
         changesemail: None,
@@ -680,6 +687,7 @@ fn vendor_git_source_of_package_itself_with_vendor_method() -> io::Result<()> {
     std::env::set_current_dir(&outdir)?;
     std::fs::copy(&specfile_path, outdir.join("obs-service-cargo.spec"))?;
     let mut opt = cli::Opts {
+        match_tag: None,
         changesgenerate: false,
         changesauthor: None,
         changesemail: None,
@@ -724,6 +732,7 @@ fn vendor_git_source_of_package_itself_with_registry_method() -> io::Result<()> 
     std::env::set_current_dir(&outdir)?;
     std::fs::copy(&specfile_path, outdir.join("obs-service-cargo.spec"))?;
     let mut opt = cli::Opts {
+        match_tag: None,
         changesgenerate: false,
         changesauthor: None,
         changesemail: None,
