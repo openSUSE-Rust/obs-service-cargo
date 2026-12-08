@@ -179,7 +179,7 @@ async fn vendor_source(source: &str, filter: bool) -> io::Result<PathBuf> {
     };
 
     let res = opt.run_vendor();
-    assert!(!res.is_ok());
+    assert!(res.is_ok());
     let vendor_tarball = match opt.method {
         Method::Registry => format!("registry-{}.tar.zst", random_tag),
         Method::Vendor => format!("vendor-{}.tar.zst", random_tag),
