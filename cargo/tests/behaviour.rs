@@ -13,6 +13,7 @@ use test_log::test;
 use tokio::fs;
 use tokio_test::task::spawn;
 use tracing::info;
+use tracing::error;
 
 const MANIFEST_DIR: &str = std::env!("CARGO_MANIFEST_DIR", "No such manifest dir");
 
@@ -711,7 +712,7 @@ fn vendor_git_source_of_package_itself_with_vendor_method() -> io::Result<()> {
         vendor_specific_args: None,
     };
     let res = opt.run_vendor();
-    assert!(res.is_ok());
+    assert!(res.inspect_err(|err| { error!(?err) }).is_ok());
     Ok(())
 }
 
@@ -756,6 +757,6 @@ fn vendor_git_source_of_package_itself_with_registry_method() -> io::Result<()> 
         vendor_specific_args: None,
     };
     let res = opt.run_vendor();
-    assert!(res.is_ok());
+    assert!(res.inspect_err(|err| { error!(?err) }).is_ok());
     Ok(())
 }
