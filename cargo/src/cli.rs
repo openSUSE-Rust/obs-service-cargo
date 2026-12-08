@@ -439,9 +439,9 @@ osc service -vvv mr cargo_vendor
         }
         info!("🌟 OBS Service Cargo finished.");
         // This should close by itself after drop
-        // tempdir_for_workdir.close().inspect_err(|err| {
-        //     debug!(?err);
-        // });
+        tempdir_for_workdir.close().inspect_err(|err| {
+            error!(?err);
+        })?;
         Ok(())
     }
 }
