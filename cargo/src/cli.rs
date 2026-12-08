@@ -298,7 +298,7 @@ impl Opts {
                     versionrewriteregex: self.versionrewriteregex.clone(),
                     versionrewritepattern: self.versionrewritepattern.clone(),
                     depth: 0,
-                    is_temporary: true,
+                    is_temporary: false,
                     outfile: None,
                     outdir: Some(self.outdir.to_path_buf()),
                     reproducible: true,
