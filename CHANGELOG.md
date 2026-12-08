@@ -2,6 +2,54 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.4.0] - 2026-12-08
+
+### Bug Fixes
+
+- This too is cleaned up after vendoring [ecaaa2a](https://github.com/openSUSE-Rust/obs-service-cargo/commit/ecaaa2a38e116feecaa73f389e254d39d2821268)
+- Set is_temporary to false. this is cleaned up in obs service cargo and not in libroast [59ae519](https://github.com/openSUSE-Rust/obs-service-cargo/commit/59ae519b5e9ba7a4fd33b3d61d06003f5c1f616a)
+- Ignore errors of tempdir being removed on drop [7aff165](https://github.com/openSUSE-Rust/obs-service-cargo/commit/7aff165c02d36f0aa7eaecca27d66d9844b18301)
+- No need to pass close() [8504b73](https://github.com/openSUSE-Rust/obs-service-cargo/commit/8504b7372f17c1c277070467210567759ff5d681)
+- Vendor directory is automatically cleaned up it seems. might be a tempdir [109f28b](https://github.com/openSUSE-Rust/obs-service-cargo/commit/109f28b3ebd42f2ac389768a1afd0e498ce692aa)
+- Add match_tag in tests [ad4986f](https://github.com/openSUSE-Rust/obs-service-cargo/commit/ad4986f95ca92e99078a13c6d451888c004002c9)
+
+### Features
+
+- Support match-tag field [f1e63a1](https://github.com/openSUSE-Rust/obs-service-cargo/commit/f1e63a14cd06672433db83a8783f9ddcfc16d58f)
+
+### Miscellaneous Tasks
+
+- Add warn. obs cargo cleans up the working directory and deletes it as it is TempDir with no `.keep` [e730255](https://github.com/openSUSE-Rust/obs-service-cargo/commit/e730255889e5c015eac3bfee4dd26ee8d66b8de3)
+- Use description from workspace manifest [c13b97a](https://github.com/openSUSE-Rust/obs-service-cargo/commit/c13b97ad795bc72d46a4ecf682b53ad93f7d2bf6)
+- Move dependencies to workspace manifest and update their versions [b0346d7](https://github.com/openSUSE-Rust/obs-service-cargo/commit/b0346d7a947c9fa4a95e9d28d62850bde32fdf72)
+
+### Other
+
+- Inspect the error here [c4ad388](https://github.com/openSUSE-Rust/obs-service-cargo/commit/c4ad38834fc6f0c86f119c7a83ac7fb61a84f7b6)
+
+### Testing
+
+- Show errors in res via inspect [d2a3d32](https://github.com/openSUSE-Rust/obs-service-cargo/commit/d2a3d320a1cdb770a0717dcb1531496c9805f962)
+- Pass --nocapture to show errors [a4cc90d](https://github.com/openSUSE-Rust/obs-service-cargo/commit/a4cc90dc7c480793055861acdf8e7d3d3080fcec)
+
+## [7.2.2] - 2026-07-29
+
+### Continuous Integrations
+
+- Update actions/checkout to v6 [76b88a7](https://github.com/openSUSE-Rust/obs-service-cargo/commit/76b88a7b9ce2b74646be2ea65e0a3b4d60c0e2ba)
+
+### Miscellaneous Tasks
+
+- Add .direnv to gitignore [a903c46](https://github.com/openSUSE-Rust/obs-service-cargo/commit/a903c46691dde0afcf2c515996e84c6c47ff48f4)
+
+### Other
+
+- Update lockfile [b630443](https://github.com/openSUSE-Rust/obs-service-cargo/commit/b630443f777543317433f431c3acc60c54775349)
+- Update rustsec to 0.32.0 [1f75d22](https://github.com/openSUSE-Rust/obs-service-cargo/commit/1f75d22e8aeb7f84831295eb2072b23dd6e39e74)
+- Update lockfile [cec08f4](https://github.com/openSUSE-Rust/obs-service-cargo/commit/cec08f40ce2ed393b37a0d3ff07ff609e3df43bf)
+- Add lockfile [7c4af22](https://github.com/openSUSE-Rust/obs-service-cargo/commit/7c4af2228037632c20cc1c6b204b4e3d74115d04)
+- Add flake definition so i can use it on macos [5ed8feb](https://github.com/openSUSE-Rust/obs-service-cargo/commit/5ed8feb58a7b0c51b1e3c21c3d51aac3c63165a0)
+
 ## [7.2.1] - 2026-02-13
 
 ### Bug Fixes
@@ -10,6 +58,7 @@ All notable changes to this project will be documented in this file.
 
 ### Miscellaneous Tasks
 
+- Bump to v7.2.1 [94026de](https://github.com/openSUSE-Rust/obs-service-cargo/commit/94026de01fb0ed0349306fd736a512a0bd30710f)
 - Bump deps [86ead5a](https://github.com/openSUSE-Rust/obs-service-cargo/commit/86ead5ad4f3587ccb13bc0ba9b6a2f674566c998)
 
 ## [7.2.0] - 2025-10-04
