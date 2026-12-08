@@ -12,8 +12,8 @@ use std::{io, path::PathBuf};
 use test_log::test;
 use tokio::fs;
 use tokio_test::task::spawn;
-use tracing::info;
 use tracing::error;
+use tracing::info;
 
 const MANIFEST_DIR: &str = std::env!("CARGO_MANIFEST_DIR", "No such manifest dir");
 
@@ -179,7 +179,7 @@ async fn vendor_source(source: &str, filter: bool) -> io::Result<PathBuf> {
     };
 
     let res = opt.run_vendor();
-    assert!(res.is_ok());
+    assert!(res.inspect_err(|err| { error!(?err) }).is_ok());
     let vendor_tarball = match opt.method {
         Method::Registry => format!("registry-{}.tar.zst", random_tag),
         Method::Vendor => format!("vendor-{}.tar.zst", random_tag),
