@@ -437,6 +437,9 @@ osc service -vvv mr cargo_vendor
             error!(msg);
             return Err(io::Error::other(msg));
         }
+        if is_url {
+            warn!("Locally cloned repository will be deleted. This is intended behaviour as we don't want to litter your disk with clones");
+        }
         info!("🌟 OBS Service Cargo finished.");
         // Commented out as this should close by itself after drop and ignores errors
         // tempdir_for_workdir.close();
